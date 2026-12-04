@@ -5,6 +5,18 @@ import { motion } from "framer-motion";
 import { Download as DownloadIcon, ShieldCheck, EyeOff, UserCheck } from "lucide-react";
 import { Section } from "./Section";
 
+/**
+ * Link download ke file APK/IPA terbaru.
+ * Ganti nilai ini setelah Anda upload build ke penyedia (GitHub Release,
+ * Vercel, Netlify, Cloudflare R2, AWS S3, dst).
+ *
+ * Contoh:
+ *   - GitHub Release: "https://github.com/<user>/<repo>/releases/download/<tag>/Gitscope-<version>.apk"
+ *   - Google Play (editable): "https://play.google.com/store/apps/details?id=<package.name>"
+ *   - App Store: "https://apps.apple.com/app/<id>"
+ */
+const DOWNLOAD_LINK = "https://expo.dev/artifacts/eas/wfg6Es0dGepMx03HLeMyPMGrLi_C_ADPK6yOtkTP3mA.apk";
+
 const assurances = [
   { icon: ShieldCheck, label: "API resmi GitHub" },
   { icon: EyeOff, label: "Tanpa ekspor data massal" },
@@ -17,13 +29,11 @@ export function Download() {
       <Section
         id="download"
         eyebrow="Gabung Beta"
-        title={
-          <>
-            Mulai dari bukti.{" "}
-            <span className="text-gradient">Bangun tim yang lebih tepat.</span>
-          </>
-        }
-        description="Gitscope membuka tahap beta untuk recruiter dan developer. Bergabunglah lebih awal dan bantu bentuk cara baru menemukan talenta teknis."
+        title={<>
+          Mulai dari bukti.{" "}
+          <span className="text-gradient">Bangun tim yang lebih tepat.</span>
+        </>}
+        description="Gitscope membuka tahap beta untuk recruiter dan developer. Bergabunglah lebih awal dan bantu bentuk cara baru menemukan talenta teknis. Versi saat ini: v0.1.0. Link download akan ditambah setelah build selesai dipublikasikan."
         className="px-0 sm:px-0"
       >
         <motion.div
@@ -66,11 +76,12 @@ export function Download() {
 
             <div className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
               <a
-                href="#download"
+                href={DOWNLOAD_LINK || "#download"}
+                download
                 className="flex flex-1 items-center justify-center gap-3 rounded-2xl bg-white px-8 py-4 text-sm font-bold text-pine-950 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl"
               >
                 <DownloadIcon className="h-6 w-6" />
-                Download Gitscope
+                {DOWNLOAD_LINK ? "Download Gitscope" : "Download (pending)"}
               </a>
             </div>
 
